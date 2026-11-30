@@ -35,7 +35,7 @@ void PrePass::draw_with_shader(const Renderer& renderer, Shader& shader)
         bool use_vertex_normals = mesh->get_data().shading_mode == ShadingMode::PHONG;
         // Currently, cells sometimes appear hollow if CULL_FACE is not
         // disabled for Bézier meshes
-        if (is_bezier_mesh || mesh->get_data().use_two_sided_lighting)
+        if (mesh->get_data().lines || is_bezier_mesh || !mesh->get_data().use_back_face_culling)
         {
             glDisable(GL_CULL_FACE);
         }
